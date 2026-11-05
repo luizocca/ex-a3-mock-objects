@@ -13,17 +13,49 @@ Como executar (pasta do projeto):
 
 ---
 
-## Prática 1 – Questões sobre Mocks
+## Prática 1- Responda as questões de entendimentos sobre Mocks abaixo:
+1. Faça rodar a aplicação e “print” o resultado, os testes devem passar com Java application, JUNIT e build install (verificar a pasta target e o pom do projeto).
 
-As respostas que você já escreveu estão corretas. Abaixo estão **complementos** que dá para acrescentar, tirados do próprio código:
 
-**Classes de negócio:** além das que você listou, vale dizer que `CriadorDeJogo` **não** é de negócio: é um *Test Data Builder* para montar cenários de teste, e `Pagamento` ainda não é usado por nenhuma regra.
 
-**Problemas do DAO real:** o próprio `JogoDao` mostra o risco. Ele lê colunas que não existem na consulta (`rs2.getInt("id")` e `rs2.getDouble("metrica")`, enquanto o SELECT devolve `PARTICIPANTE_ID` e `VALOR`) e monta SQL por concatenação. Um teste de unidade com mock **não** pega esses erros. Isso mostra que os mocks testam a regra de negócio, e que o acesso ao banco precisa do seu próprio teste de integração (Prática 3).
 
-**Complexidade do DAO falso:** no projeto original, `JogoDaoFalso` **não tinha nenhum tipo em comum** com `JogoDao`, e `FinalizaJogo` recebia um `JogoDao`. Ou seja, o DAO falso **nem podia ser injetado**. Para usar um fake é preciso criar uma interface (foi criada `PersistenciaDeJogos`) e manter as duas implementações sincronizadas. Além disso, a lista é `static`, então o estado vaza de um teste para outro.
 
-**DI e verify:** sem complementos, estão bons.
+2. Quais classes de negócios foram projetadas para atender o estudo de caso?
+As classes de negócio projetadas foram Jogo, que armazena os dados da partida e controla sua finalização; Participante, que representa os jogadores; Resultado, que relaciona o participante à pontuação obtida; Juiz, que identifica a maior e a menor pontuação; FinalizaJogo, que verifica quais jogos devem ser finalizados e solicita sua atualização; e Pagamento, que representa o valor e a data do pagamento. 
+
+3. Quais são os problemas encontrados em testar com dependências reais – DAO REAL
+Ao testar com um DAO real, os testes dependem da conexão com o banco de dados, das configurações e dos registros existentes. Isso pode deixar a execução mais lenta e causar falhas que não estão relacionadas à regra de negócio. No projeto, o JogoDao tenta se conectar ao MySQL, então o banco precisa estar disponível e configurado. Também existe o risco de alterar dados durante os testes. 
+Ele lê colunas que não existem na consulta (rs2.getInt("id") e rs2.getDouble("metrica"), enquanto o SELECT devolve PARTICIPANTE_ID e VALOR) e monta SQL por concatenação. Um teste de unidade com mock não pega esses erros. 
+
+4. Entender a complexidade de se projetar DAO Falso. Explique.
+Criar um DAO falso exige implementar uma versão simplificada do acesso ao banco, geralmente usando listas em memória. É necessário reproduzir operações como salvar, consultar e atualizar. A dificuldade é manter esse comportamento parecido com o DAO real. No projeto, o JogoDaoFalso utiliza uma lista para armazenar os jogos, mas o método atualiza() não realiza nenhuma ação. Por isso, ele pode não representar corretamente uma atualização no banco. 
+
+5. Entender a importância da Injeção de Dependência em Testes. Explique.
+A injeção de dependência permite fornecer os objetos que uma classe utiliza, em vez de criá-los dentro dela. Assim, consigo substituir uma dependência real por um mock durante o teste. No projeto, a classe FinalizaJogo recebe o DAO pelo construtor. Isso permite testar a finalização dos jogos sem precisar acessar o banco de dados, deixando os testes mais rápidos e controlados. 
+
+6. Entender as formas de Injeção de Dependência.
+As principais formas são:
+ Pelo construtor: a dependência é recebida na criação do objeto, como em new FinalizaJogo(dao).
+ Por setter: a dependência é informada depois da criação do objeto, por um método como setDao(dao).
+ Por campo: a dependência é inserida diretamente no atributo, por exemplo, usando @Autowired no Spring.
+No projeto, é utilizada a injeção pelo construtor. Isso deixa claro que a classe FinalizaJogo depende de um DAO, pois é necessário fornecer esse objeto ao criar uma instância, como em new FinalizaJogo(dao). 
+
+7. Entender a importância de se trabalhar com Mocks: (1) Stub (estado) e Mock (comportamento), explicando conforme código.
+Stubs e mocks permitem testar uma classe sem utilizar suas dependências reais. O stub fornece uma resposta preparada para montar o cenário. No código, isso acontece nesta configuração:
+when(daoFalso.emAndamento()).thenReturn(jogosAnteriores);
+Com isso, a consulta retorna os jogos definidos no teste, sem acessar o banco. Depois, verifico o estado dos jogos e o total finalizado:
+assertTrue(jogo1.isFinalizado());
+assertEquals(2, finalizador.getTotalFinalizados());
+Já o mock permite verificar o comportamento, ou seja, como a classe interagiu com sua dependência:
+verify(daoFalso, times(1)).atualiza(jogo1);
+Nesse caso, verifico se a atualização foi solicitada uma vez. O mesmo objeto do Mockito pode fornecer respostas como stub e ter suas chamadas verificadas como mock.
+
+
+8. Qual a finalidade do método “Verify” do Mockito?
+O método verify() serve para conferir se um método de um mock foi chamado, com quais argumentos e quantas vezes. No projeto, ele verifica se o método atualiza() foi chamado para o jogo esperado:
+verify(daoFalso, times(1)).atualiza(jogo1);
+Assim, é possível confirmar que a classe solicitou a atualização do jogo. Essa verificação comprova a chamada ao DAO, mas não uma gravação real no banco, pois o DAO utilizado é um mock.
+
 
 ---
 
@@ -34,15 +66,15 @@ As respostas que você já escreveu estão corretas. Abaixo estão **complemento
 - `infra/PersistenciaDeJogos` (nova interface): implementada por `JogoDao`, `JogoDaoFalso` e `PersistenciaJpa`.
 - `Juiz.getVencedor()`: devolve o participante com a maior pontuação.
 - `Jogo.vencedor`: o vencedor é salvo junto com o jogo.
-- `FinalizaJogo`, para cada jogo da semana anterior: **finaliza → identifica o vencedor → `dao.atualiza()` → só então `sms.envia()`**. Se `atualiza()` lança exceção, o SMS daquele jogo **não** é enviado e o jogo entra no contador `getTotalDeFalhas()`.
+- `FinalizaJogo`, para cada jogo da semana anterior: **finaliza → identifica o vencedor → `dao.atualiza()` → só então `sms.envia()`**. Se `atualiza()` lança exceção, o SMS daquele jogo não é enviado e o jogo entra no contador `getTotalDeFalhas()`.
 
 ### Testes – `src/test/java/.../pratica2/FinalizaJogoComSmsTest.java`
 
 | Teste | Técnica | O que garante |
 |---|---|---|
-| `deveSalvarAntesDeEnviarSms` | `InOrder` | `atualiza(jogo)` acontece **antes** de `envia(...)` |
+| `deveSalvarAntesDeEnviarSms` | `InOrder` | `atualiza(jogo)` acontece antes de `envia(...)` |
 | `deveRespeitarOrdemParaCadaJogo` | `InOrder` | salvar1 → SMS1 → salvar2 → SMS2 |
-| `deveSalvarJogoFinalizadoComVencedor` | `doAnswer` + `verifyNoInteractions` | na hora de salvar o jogo já está finalizado, com vencedor, e **nenhum SMS saiu ainda** |
+| `deveSalvarJogoFinalizadoComVencedor` | `doAnswer` + `verifyNoInteractions` | na hora de salvar o jogo já está finalizado, com vencedor, e nenhum SMS saiu ainda |
 | `naoDeveEnviarSmsSeFalharAoSalvar` | `doThrow` + `verifyNoInteractions(sms)` | sem salvar, não há SMS |
 | `falhaEmUmJogoNaoAfetaOsOutros` | `doThrow` + `never()` | o jogo que falhou não gera SMS; os outros seguem normalmente |
 | `naoDeveFinalizarJogosRecentes` | `never()` | jogo desta semana não é salvo nem notificado |
@@ -53,7 +85,7 @@ As respostas que você já escreveu estão corretas. Abaixo estão **complemento
 **Stub x Mock nesses testes:** `when(dao.emAndamento()).thenReturn(...)` é **stub** (prepara o estado). `verify`, `inOrder` e `verifyNoInteractions` são **mock** (verificam o comportamento).
 
 ### Cobertura JaCoCo = 100%
-O `pom.xml` tem uma regra `jacoco:check` que **faz o build falhar** se a cobertura de linhas ou de branches for menor que 100%. Resultado atual: **228/228 linhas e 56/56 branches**, com 54 testes.
+O `pom.xml` tem uma regra `jacoco:check` que faz o build falhar se a cobertura de linhas ou de branches for menor que 100%. Resultado atual: 228/228 linhas e 56/56 branches, com 54 testes.
 Ficam fora da contagem, com justificativa no pom: `infra/JogoDao`, que precisa de um MySQL real (é exatamente o que os mocks substituem), e `Mock_SpringApplication.main`, que só sobe a aplicação.
 
 ---
