@@ -1,0 +1,64 @@
+<!doctype html><meta charset="utf-8"><title>Maven build install</title><style>
+body{margin:0;background:#0c0c0c;color:#cccccc;font:14px/1.45 Consolas,'Cascadia Mono',monospace}
+.barra{background:#1f1f1f;color:#ddd;padding:8px 14px;font:13px 'Segoe UI',sans-serif;border-bottom:1px solid #333}
+pre{margin:0;padding:14px 18px;white-space:pre-wrap;word-break:break-all}
+.ok{color:#16c60c;font-weight:bold}.err{color:#e74856;font-weight:bold}.cmd{color:#f9f1a5}.dim{color:#767676}
+</style><div class="barra">Windows PowerShell — Maven build install</div><pre><span class="cmd">PS F:\FACENS\mock_spring&gt; .\mvnw clean install</span>
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running br.com.valueprojects.mock_spring.controller.JogoControllerTest
+<span class="ok">[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.699 s -- in br.com.valueprojects.mock_spring.controller.JogoControllerTest</span>
+[INFO] Running br.com.valueprojects.mock_spring.FinalizaJogoTest
+<span class="ok">[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.233 s -- in br.com.valueprojects.mock_spring.FinalizaJogoTest</span>
+[INFO] Running br.com.valueprojects.mock_spring.integracao.JogoApiIntegrationTest
+<span class="ok">[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.410 s -- in br.com.valueprojects.mock_spring.integracao.JogoApiIntegrationTest</span>
+[INFO] Running br.com.valueprojects.mock_spring.pratica2.FinalizaJogoComSmsTest
+<span class="ok">[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in br.com.valueprojects.mock_spring.pratica2.FinalizaJogoComSmsTest</span>
+[INFO] Running br.com.valueprojects.mock_spring.repository.JogoRepositoryTest
+<span class="ok">[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.369 s -- in br.com.valueprojects.mock_spring.repository.JogoRepositoryTest</span>
+[INFO] Running br.com.valueprojects.mock_spring.service.JogoServiceTest
+<span class="ok">[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.173 s -- in br.com.valueprojects.mock_spring.service.JogoServiceTest</span>
+[INFO] Running br.com.valueprojects.mock_spring.sms.SmsSimuladoTest
+<span class="ok">[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in br.com.valueprojects.mock_spring.sms.SmsSimuladoTest</span>
+[INFO] Running br.com.valueprojects.mock_spring.test.JogoTest
+<span class="ok">[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in br.com.valueprojects.mock_spring.test.JogoTest</span>
+[INFO] Running br.com.valueprojects.mock_spring.test.JulgamentoTest
+[INFO] Running br.com.valueprojects.mock_spring.test.JulgamentoTest$JogoSemResultado
+<span class="ok">[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in br.com.valueprojects.mock_spring.test.JulgamentoTest$JogoSemResultado</span>
+<span class="ok">[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in br.com.valueprojects.mock_spring.test.JulgamentoTest</span>
+[INFO] Running br.com.valueprojects.mock_spring.test.ModeloTest
+<span class="ok">[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in br.com.valueprojects.mock_spring.test.ModeloTest</span>
+[INFO] Running br.com.valueprojects.mock_spring.TesteUnidade2ApplicationTests
+<span class="ok">[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.784 s -- in br.com.valueprojects.mock_spring.TesteUnidade2ApplicationTests</span>
+[INFO] 
+[INFO] Results:
+[INFO] 
+<span class="ok">[INFO] Tests run: 54, Failures: 0, Errors: 0, Skipped: 0</span>
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ teste-na-pratica_spring ---
+[INFO] Building jar: F:\FACENS\mock_spring\target\teste-na-pratica_spring-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.3:repackage (repackage) @ teste-na-pratica_spring ---
+[INFO] Replacing main artifact F:\FACENS\mock_spring\target\teste-na-pratica_spring-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to F:\FACENS\mock_spring\target\teste-na-pratica_spring-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ teste-na-pratica_spring ---
+[INFO] Loading execution data file F:\FACENS\mock_spring\target\jacoco.exec
+[INFO] Analyzed bundle &#x27;gestao-jogos&#x27; with 18 classes
+[INFO] 
+[INFO] --- jacoco:0.8.12:check (check) @ teste-na-pratica_spring ---
+[INFO] Loading execution data file F:\FACENS\mock_spring\target\jacoco.exec
+[INFO] Analyzed bundle &#x27;teste-na-pratica_spring&#x27; with 18 classes
+<span class="ok">[INFO] All coverage checks have been met.</span>
+[INFO] 
+[INFO] --- install:3.1.3:install (default-install) @ teste-na-pratica_spring ---
+[INFO] Installing F:\FACENS\mock_spring\pom.xml to C:\Users\laugu\.m2\repository\br\com\valueprojects\teste-na-pratica_spring\0.0.1-SNAPSHOT\teste-na-pratica_spring-0.0.1-SNAPSHOT.pom
+[INFO] Installing F:\FACENS\mock_spring\target\teste-na-pratica_spring-0.0.1-SNAPSHOT.jar to C:\Users\laugu\.m2\repository\br\com\valueprojects\teste-na-pratica_spring\0.0.1-SNAPSHOT\teste-na-pratica_spring-0.0.1-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+<span class="ok">[INFO] BUILD SUCCESS</span>
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  20.096 s
+[INFO] Finished at: 2026-11-04T21:38:43-03:00
+[INFO] ------------------------------------------------------------------------</pre>

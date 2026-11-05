@@ -1,0 +1,114 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.3)
+
+2026-11-04T21:40:04.535-03:00  INFO 35624 --- [gestao-jogos] [           main] b.c.v.m.Mock_SpringApplication           : Starting Mock_SpringApplication v0.0.1-SNAPSHOT using Java 22.0.2 with PID 35624 (F:\FACENS\mock_spring\target\teste-na-pratica_spring-0.0.1-SNAPSHOT.jar started by laugu in F:\FACENS\mock_spring)
+2026-11-04T21:40:04.538-03:00  INFO 35624 --- [gestao-jogos] [           main] b.c.v.m.Mock_SpringApplication           : No active profile set, falling back to 1 default profile: "default"
+2026-11-04T21:40:05.487-03:00  INFO 35624 --- [gestao-jogos] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-04T21:40:05.531-03:00  INFO 35624 --- [gestao-jogos] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 33 ms. Found 1 JPA repository interface.
+2026-11-04T21:40:06.374-03:00  INFO 35624 --- [gestao-jogos] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-11-04T21:40:06.391-03:00  INFO 35624 --- [gestao-jogos] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-04T21:40:06.392-03:00  INFO 35624 --- [gestao-jogos] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.28]
+2026-11-04T21:40:06.438-03:00  INFO 35624 --- [gestao-jogos] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-04T21:40:06.446-03:00  INFO 35624 --- [gestao-jogos] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1856 ms
+2026-11-04T21:40:07.210-03:00  INFO 35624 --- [gestao-jogos] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-04T21:40:07.774-03:00  INFO 35624 --- [gestao-jogos] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:2fc66eda-1d3a-491d-8754-7cf80907c399 user=SA
+2026-11-04T21:40:07.777-03:00  INFO 35624 --- [gestao-jogos] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-04T21:40:07.866-03:00  INFO 35624 --- [gestao-jogos] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-04T21:40:08.052-03:00  INFO 35624 --- [gestao-jogos] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.2.Final
+2026-11-04T21:40:08.135-03:00  INFO 35624 --- [gestao-jogos] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-04T21:40:08.526-03:00  INFO 35624 --- [gestao-jogos] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-04T21:40:09.448-03:00  INFO 35624 --- [gestao-jogos] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-04T21:40:09.497-03:00  INFO 35624 --- [gestao-jogos] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-04T21:40:10.952-03:00  INFO 35624 --- [gestao-jogos] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+2026-11-04T21:40:11.087-03:00  INFO 35624 --- [gestao-jogos] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-11-04T21:40:11.107-03:00  INFO 35624 --- [gestao-jogos] [           main] b.c.v.m.Mock_SpringApplication           : Started Mock_SpringApplication in 7.049 seconds (process running for 7.517)
+2026-11-04T21:40:11.532-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-04T21:40:11.532-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-04T21:40:11.533-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-04T21:45:37.856-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-3] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 1'.
+2026-11-04T21:45:37.859-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-3] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 2'.
+2026-11-04T21:45:37.862-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-3] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 3'.
+2026-11-04T21:45:37.864-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-3] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 4'.
+2026-11-04T21:45:37.867-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-3] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 5'.
+2026-11-04T21:45:40.618-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-9] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 6'.
+2026-11-04T21:45:40.620-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-9] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 7'.
+2026-11-04T21:45:40.622-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-9] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 8'.
+2026-11-04T21:45:40.624-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-9] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 9'.
+2026-11-04T21:45:40.625-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-9] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 10'.
+2026-11-04T21:45:43.357-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-5] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 11'.
+2026-11-04T21:45:43.359-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-5] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 12'.
+2026-11-04T21:45:43.360-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-5] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 13'.
+2026-11-04T21:45:43.361-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-5] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 14'.
+2026-11-04T21:45:43.363-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-5] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 15'.
+2026-11-04T21:45:46.097-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-2] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 16'.
+2026-11-04T21:45:46.097-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-2] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 17'.
+2026-11-04T21:45:46.098-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-2] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 18'.
+2026-11-04T21:45:46.099-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-2] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 19'.
+2026-11-04T21:45:46.101-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-2] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 20'.
+2026-11-04T21:45:48.828-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-9] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 21'.
+2026-11-04T21:45:48.829-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-9] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 22'.
+2026-11-04T21:45:48.831-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-9] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 23'.
+2026-11-04T21:45:48.832-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-9] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 24'.
+2026-11-04T21:45:48.833-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-9] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 25'.
+2026-11-04T21:45:51.562-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-6] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 26'.
+2026-11-04T21:45:51.564-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-6] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 27'.
+2026-11-04T21:45:51.565-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-6] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 28'.
+2026-11-04T21:45:51.565-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-6] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 29'.
+2026-11-04T21:45:51.566-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-6] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 30'.
+2026-11-04T21:45:54.265-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-2] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 31'.
+2026-11-04T21:45:54.266-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-2] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 32'.
+2026-11-04T21:45:54.267-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-2] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 33'.
+2026-11-04T21:45:54.267-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-2] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 34'.
+2026-11-04T21:45:54.269-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-2] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 35'.
+2026-11-04T21:45:56.963-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-8] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 36'.
+2026-11-04T21:45:56.965-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-8] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 37'.
+2026-11-04T21:45:56.965-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-8] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 38'.
+2026-11-04T21:45:56.966-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-8] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 39'.
+2026-11-04T21:45:56.967-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-8] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 40'.
+2026-11-04T21:46:40.571-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-9] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 1'.
+2026-11-04T21:46:40.571-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-9] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 2'.
+2026-11-04T21:46:40.572-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-9] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 3'.
+2026-11-04T21:46:40.573-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-9] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 4'.
+2026-11-04T21:46:40.573-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-9] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 5'.
+2026-11-04T21:46:43.262-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-5] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 6'.
+2026-11-04T21:46:43.263-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-5] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 7'.
+2026-11-04T21:46:43.263-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-5] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 8'.
+2026-11-04T21:46:43.264-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-5] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 9'.
+2026-11-04T21:46:43.264-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-5] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 10'.
+2026-11-04T21:46:45.927-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-2] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 11'.
+2026-11-04T21:46:45.927-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-2] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 12'.
+2026-11-04T21:46:45.928-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-2] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 13'.
+2026-11-04T21:46:45.929-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-2] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 14'.
+2026-11-04T21:46:45.929-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-2] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 15'.
+2026-11-04T21:46:48.578-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-9] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 16'.
+2026-11-04T21:46:48.579-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-9] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 17'.
+2026-11-04T21:46:48.580-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-9] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 18'.
+2026-11-04T21:46:48.580-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-9] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 19'.
+2026-11-04T21:46:48.580-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-9] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 20'.
+2026-11-04T21:46:51.278-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-6] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 21'.
+2026-11-04T21:46:51.279-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-6] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 22'.
+2026-11-04T21:46:51.279-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-6] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 23'.
+2026-11-04T21:46:51.280-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-6] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 24'.
+2026-11-04T21:46:51.280-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-6] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 25'.
+2026-11-04T21:46:53.947-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-2] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 26'.
+2026-11-04T21:46:53.948-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-2] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 27'.
+2026-11-04T21:46:53.948-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-2] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 28'.
+2026-11-04T21:46:53.949-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-2] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 29'.
+2026-11-04T21:46:53.949-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-2] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 30'.
+2026-11-04T21:46:56.603-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-8] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 31'.
+2026-11-04T21:46:56.603-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-8] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Ana: Parabéns, Ana! Você venceu o jogo 'Jogo antigo 32'.
+2026-11-04T21:46:56.603-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-8] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 33'.
+2026-11-04T21:46:56.604-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-8] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 34'.
+2026-11-04T21:46:56.604-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-8] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 35'.
+2026-11-04T21:46:59.259-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-6] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 36'.
+2026-11-04T21:46:59.260-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-6] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Carla: Parabéns, Carla! Você venceu o jogo 'Jogo antigo 37'.
+2026-11-04T21:46:59.260-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-6] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 38'.
+2026-11-04T21:46:59.261-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-6] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 39'.
+2026-11-04T21:46:59.261-03:00  INFO 35624 --- [gestao-jogos] [nio-8080-exec-6] b.c.v.mock_spring.sms.SmsSimulado        : [SMS simulado] Para Bruno: Parabéns, Bruno! Você venceu o jogo 'Jogo antigo 40'.

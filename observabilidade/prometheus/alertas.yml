@@ -1,0 +1,32 @@
+groups:
+  - name: gestao-jogos
+    rules:
+      - alert: AplicacaoFora
+        expr: up{job="gestao-jogos"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "A API de gestão de jogos não responde há mais de 30s"
+
+      - alert: TaxaDeErros5xxAlta
+        expr: |
+          sum(rate(http_server_requests_seconds_count{application="gestao-jogos", status=~"5.."}[1m]))
+            /
+          sum(rate(http_server_requests_seconds_count{application="gestao-jogos"}[1m])) > 0.05
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Mais de 5% das requisições estão retornando erro 5xx"
+
+      - alert: LatenciaP95Alta
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le) (rate(http_server_requests_seconds_bucket{application="gestao-jogos", uri!~"/actuator.*"}[5m]))
+          ) > 0.5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "95% das requisições estão acima de 500ms"

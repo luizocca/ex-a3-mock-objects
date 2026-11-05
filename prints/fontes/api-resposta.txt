@@ -1,0 +1,33 @@
+{
+    "id":  1,
+    "descricao":  "Jogo antigo 1",
+    "data":  "2026-10-25T03:00:00.000+00:00",
+    "resultados":  [
+                       {
+                           "participante":  {
+                                                "id":  1,
+                                                "nome":  "Ana"
+                                            },
+                           "metrica":  1.0
+                       },
+                       {
+                           "participante":  {
+                                                "id":  2,
+                                                "nome":  "Bruno"
+                                            },
+                           "metrica":  187.0
+                       },
+                       {
+                           "participante":  {
+                                                "id":  3,
+                                                "nome":  "Carla"
+                                            },
+                           "metrica":  389.0
+                       }
+                   ],
+    "finalizado":  true,
+    "vencedor":  {
+                     "id":  3,
+                     "nome":  "Carla"
+                 }
+}

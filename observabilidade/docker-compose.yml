@@ -1,0 +1,33 @@
+# Prática 4 - Observabilidade
+# Pré-requisito: a aplicação rodando na máquina (porta 8080).
+# Subir:   docker compose up -d      (dentro da pasta observabilidade)
+# Prometheus: http://localhost:9090   |   Grafana: http://localhost:3000 (admin / admin)
+services:
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alertas.yml:/etc/prometheus/alertas.yml:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # permite ao container enxergar a app no host
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - PROMETHEUS_URL=http://prometheus:9090
+      - DASHBOARDS_DIR=/var/lib/grafana/dashboards
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+    restart: unless-stopped

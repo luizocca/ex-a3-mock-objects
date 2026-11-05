@@ -1,0 +1,7 @@
+{
+  // relê o pom.xml automaticamente sempre que ele mudar
+  "java.configuration.updateBuildConfiguration": "automatic",
+  // ignora os arquivos do Eclipse (.classpath/.project) e importa direto pelo Maven
+  "java.import.gradle.enabled": false,
+  "java.import.maven.enabled": true
+}

@@ -1,0 +1,9 @@
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    # definido por variável de ambiente: docker-compose -> http://prometheus:9090 | portátil -> http://localhost:9090
+    url: ${PROMETHEUS_URL}
+    isDefault: true

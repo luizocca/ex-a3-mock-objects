@@ -1,0 +1,13 @@
+# Versão para rodar o Prometheus portátil (sem Docker), na mesma máquina da aplicação.
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+rule_files:
+  - alertas.yml
+
+scrape_configs:
+  - job_name: gestao-jogos
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["localhost:8080"]
