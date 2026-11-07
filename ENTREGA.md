@@ -179,5 +179,4 @@ Endpoints: `POST /jogos`, `GET /jogos`, `GET /jogos/{id}`, `POST /jogos/{id}/res
 | `09-prometheus-consulta.png` | P4: consulta `jogos_finalizados_total` |
 | `10-grafana-dashboard.png` | P4: dashboard no Grafana |
 
-Para gerar de novo: `.\mvnw clean install` e depois `python prints/gerar-prints.py` (acrescente `--grafana` com a aplicação, o Prometheus e o Grafana rodando).
-O print do **JUnit dentro do IDE** precisa ser tirado à mão: no VS Code, abrir a aba *Testing* (ícone de frasco) → *Run All Tests* → print da árvore verde.
+
